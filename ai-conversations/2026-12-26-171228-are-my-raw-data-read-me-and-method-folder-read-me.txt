@@ -1,0 +1,28 @@
+
+❯ are my raw data read me and method folder read me ok?
+  are there any mistakes of refereing and namings?
+
+  tell me in 2 lines
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+● Yes, both are OK: the file names, Eurostat codes, update dates and the NMARPCT
+  filter all match your three files, and I found no wrong references.
+  One small fix: the title of 4-method/README.md promises "the sources and the
+  choices", but only the questions are there, so shorten it to # Method: the
+  research questions for now.
+
+❯ <ide_opened_file>The user opened the file /home/samra/Pictures/FOR
+  ITALY/Study Abroad/Visa/MB/Preparation/Data Management And Visualization/Data
+  Visualizaiton/dataviz-project-2026-27/4-method/README.md in the IDE. This
+  may or may not be related to the current task.</ide_opened_file>
+
+❯ i have renamed the databases .. change the file names in the method file too
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Done: all four questions in 4-method/README.md
+  (dataviz-project-2026-27/4-method/README.md) now use the new file names, and
+  they match the files in 1-raw-data.
+  Your title is now only # Method:, so remove the colon or write # Method: the
+  research questions. Are you ready to commit after that?

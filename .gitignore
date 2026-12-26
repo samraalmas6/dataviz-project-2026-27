@@ -1,0 +1,14 @@
+# Files that git must skip
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+
+# LibreOffice lock files (they appear while a file is open)
+.~lock.*#
+
+# System files
+.DS_Store
+Thumbs.db

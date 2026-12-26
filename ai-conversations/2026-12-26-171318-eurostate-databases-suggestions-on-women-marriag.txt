@@ -1,0 +1,822 @@
+
+❯ eurostate databases suggestions on women, marriage and children
+  and give me the link to each
+
+● I'll check the dataset codes against Eurostat's live catalogue so the links
+  are right.
+
+  Ran 5 shell commands (ctrl+o to expand)
+
+● These are the Eurostat datasets I'd suggest. I checked every code against
+  Eurostat's current catalogue, so all of them exist, and I test-opened four of
+  the links. The years show the overall coverage; some countries have gaps.
+
+  Marriage and divorce
+
+  Dataset: Marriage indicators
+  Years: 1960–2024
+  Link: demo_nind
+    (https://ec.europa.eu/eurostat/databrowser/view/demo_nind/default/table?lang
+  =en)
+  ────────────────────────────────────────
+  Dataset: First marriage rates by age and sex
+  Years: 1990–2024
+  Link: demo_nsinrt
+    (https://ec.europa.eu/eurostat/databrowser/view/demo_nsinrt/default/table?la
+  ng=en)
+  ────────────────────────────────────────
+  Dataset: Marriages by sex and previous marital status
+  Years: 1960–2024
+  Link: demo_nmsta
+    (https://ec.europa.eu/eurostat/databrowser/view/demo_nmsta/default/table?lan
+  g=en)
+  ────────────────────────────────────────
+  Dataset: Divorce indicators
+  Years: 1960–2024
+  Link: demo_ndivind
+    (https://ec.europa.eu/eurostat/databrowser/view/demo_ndivind/default/table?l
+  ang=en)
+  ────────────────────────────────────────
+  Dataset: Divorces by duration of marriage
+  Years: 1990–2024
+  Link: demo_ndivdur
+    (https://ec.europa.eu/eurostat/databrowser/view/demo_ndivdur/default/table?l
+  ang=en)
+  ────────────────────────────────────────
+  Dataset: Population by age, sex and marital status
+  Years: 1960–2025
+  Link: demo_pjanmarsta
+    (https://ec.europa.eu/eurostat/databrowser/view/demo_pjanmarsta/default/tabl
+  e?lang=en)
+
+  Births and fertility
+
+  Dataset: Fertility indicators
+  Years: 1960–2024
+  Link: demo_find
+    (https://ec.europa.eu/eurostat/databrowser/view/demo_find/default/table?lang
+  =en)
+  ────────────────────────────────────────
+  Dataset: Fertility rates by age
+  Years: 1960–2024
+  Link: demo_frate
+    (https://ec.europa.eu/eurostat/databrowser/view/demo_frate/default/table?lan
+  g=en)
+  ────────────────────────────────────────
+  Dataset: Live births by mother's age and marital status
+  Years: 1960–2024
+  Link: demo_fagec
+    (https://ec.europa.eu/eurostat/databrowser/view/demo_fagec/default/table?lan
+  g=en)
+  ────────────────────────────────────────
+  Dataset: Live births by mother's age and birth order
+  Years: 1960–2024
+  Link: demo_fordagec
+    (https://ec.europa.eu/eurostat/databrowser/view/demo_fordagec/default/table?
+  lang=en)
+
+  Women: work, pay and safety
+
+  Dataset: Employment rate by education, number of children and age of
+    youngest child
+  Years: 2006–2025
+  Link: lfst_hheredch
+    (https://ec.europa.eu/eurostat/databrowser/view/lfst_hheredch/default/table?
+  lang=en)
+  ────────────────────────────────────────
+  Dataset: Outside the labour force due to caring responsibilities, by sex
+  Years: 2006–2025
+  Link: sdg_05_40
+    (https://ec.europa.eu/eurostat/databrowser/view/sdg_05_40/default/table?lang
+  =en)
+  ────────────────────────────────────────
+  Dataset: Gender employment gap
+  Years: 2009–2025
+  Link: sdg_05_30
+    (https://ec.europa.eu/eurostat/databrowser/view/sdg_05_30/default/table?lang
+  =en)
+  ────────────────────────────────────────
+  Dataset: Gender pay gap
+  Years: 2002–2024
+  Link: sdg_05_20
+    (https://ec.europa.eu/eurostat/databrowser/view/sdg_05_20/default/table?lang
+  =en)
+  ────────────────────────────────────────
+  Dataset: Violence by an intimate partner, by type
+  Years: 2021 only
+  Link: gbv_ipv_type
+    (https://ec.europa.eu/eurostat/databrowser/view/gbv_ipv_type/default/table?l
+  ang=en)
+
+  Children and family life
+
+  Dataset: Children living with their parents, by household type
+  Years: 2003–2025
+  Link: ilc_lvps20
+    (https://ec.europa.eu/eurostat/databrowser/view/ilc_lvps20/default/table?lan
+  g=en)
+  ────────────────────────────────────────
+  Dataset: Households by composition, number of children and age of youngest
+    child
+  Years: 2006–2025
+  Link: lfst_hhnhtych
+    (https://ec.europa.eu/eurostat/databrowser/view/lfst_hhnhtych/default/table?
+  lang=en)
+  ────────────────────────────────────────
+  Dataset: Children in formal childcare or education
+  Years: 2005–2025
+  Link: ilc_caindformal
+    (https://ec.europa.eu/eurostat/databrowser/view/ilc_caindformal/default/tabl
+  e?lang=en)
+  ────────────────────────────────────────
+  Dataset: Children at risk of poverty, by parents' education
+  Years: 2015–2025
+  Link: ilc_peps60n
+    (https://ec.europa.eu/eurostat/databrowser/view/ilc_peps60n/default/table?la
+  ng=en)
+  ────────────────────────────────────────
+  Dataset: Child material deprivation
+  Years: 2021–2024
+  Link: ilc_chmd01
+    (https://ec.europa.eu/eurostat/databrowser/view/ilc_chmd01/default/table?lan
+  g=en)
+  ────────────────────────────────────────
+  Dataset: Infant mortality rates
+  Years: 1960–2024
+  Link: demo_minfind
+    (https://ec.europa.eu/eurostat/databrowser/view/demo_minfind/default/table?l
+  ang=en)
+
+  Browse by topic
+
+  - Population and demography database (https://ec.europa.eu/eurostat/web/popula
+    tion-demography/demography-population-stock-balance/database)
+  - Children and youth database
+    (https://ec.europa.eu/eurostat/web/children-youth/database)
+  - Gender-based violence
+    (https://ec.europa.eu/eurostat/web/gender-based-violence)
+
+  Where to start: the five in bold. demo_fagec is the best single match for your
+  topic, because it covers women, marital status and births together. To study
+  how children affect women's work, use lfst_hheredch.
+
+  If you tell me your research question and countries, I can narrow this down
+  and download the data as CSV or Excel.
+
+❯ what sort of questions have already been answered by eurostat using these
+  databases? give me 10 example questions
+
+● I'll look for the actual Eurostat articles, so that each question has a
+  published answer behind it.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Web Search("Eurostat marriage and divorce statistics crude marriage rate
+            halved since 1964 births outside marriage")
+  ⎿  Did 1 search in 5s
+
+● Web Search("Eurostat fertility statistics total fertility rate mean age of
+            women at birth of first child EU 2024")
+  ⎿  Did 1 search in 5s
+
+● Web Search("Eurostat employment rate women with children vs without children,
+            men, number of children news")
+  ⎿  Did 1 search in 5s
+
+● Web Search("Eurostat children at risk of poverty or social exclusion parents'
+            education level news")
+  ⎿  Did 1 search in 6s
+
+● Web Search("Eurostat children under 3 in formal childcare share EU news")
+  ⎿  Did 1 search in 6s
+
+● Web Search("Eurostat gender pay gap EU women earned less than men 2024 news")
+  ⎿  Did 1 search in 4s
+
+● Web Search("Eurostat women experienced intimate partner violence EU
+            gender-based violence survey results share")
+  ⎿  Did 1 search in 7s
+
+● Web Search("Eurostat households with children single parents share children
+            living with both parents EU news")
+  ⎿  Did 1 search in 6s
+
+● Web Search("Eurostat people outside labour force due to caring
+            responsibilities women men share EU")
+  ⎿  Did 1 search in 7s
+
+● Most of the answers are confirmed by articles. I'll check the numbers directly
+  against the datasets, since some were updated this month.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Here are 10 questions Eurostat has already answered with these datasets.
+  Figures are EU averages. I checked most of them against the datasets today;
+  those marked * come from the linked article only.
+
+  #: 1
+  Question: Are fewer people getting married?
+  Eurostat's answer: Yes. Marriages fell from 8.0 per 1,000 people in 1964 to
+    3.9 in 2024.
+  Dataset: demo_nind
+  Published in: Marriage and divorce statistics
+    (https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Marriage
+  _and_divorce_statistics)
+  ────────────────────────────────────────
+  #: 2
+  Question: Has divorce become more common?
+  Eurostat's answer: Yes. The rate doubled from 0.8 per 1,000 people in 1964
+    to 1.6 in 2024.
+  Dataset: demo_ndivind
+  Published in: Same article
+    (https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Marriage
+  _and_divorce_statistics)
+  ────────────────────────────────────────
+  #: 3
+  Question: How many children are born outside marriage?
+  Eurostat's answer: 41.1% in 2024, up from 17.7%* in 1993.
+  Dataset: demo_find
+  Published in: Demography of Europe 2026
+    (https://ec.europa.eu/eurostat/web/interactive-publications/demography-2026)
+  ────────────────────────────────────────
+  #: 4
+  Question: How many children do women have?
+  Eurostat's answer: 1.34* per woman in 2024, a record low.
+  Dataset: demo_find
+  Published in: Fertility news article
+    (https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20260306-1)
+  ────────────────────────────────────────
+  #: 5
+  Question: Are women becoming mothers later?
+  Eurostat's answer: Yes. The average age at first birth rose from 28.8 in
+    2013 to 29.9 in 2024.
+  Dataset: demo_find
+  Published in: Fertility statistics
+    (https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Fertilit
+  y_statistics)
+  ────────────────────────────────────────
+  #: 6
+  Question: Does employment differ between mothers and fathers?
+  Eurostat's answer: Yes. In 2025, 59.4% of women with 3+ children had a job,
+    against 80.4% of women with none. For men it was 87.3% and 83.6%. (Ages
+    25–54)
+  Dataset: lfst_hheredch
+  Published in: Employment by number of children
+    (https://ec.europa.eu/eurostat/web/products-eurostat-news/-/ddn-20210809-1)
+    (2020 data)
+  ────────────────────────────────────────
+  #: 7
+  Question: How much less do women earn than men?
+  Eurostat's answer: 11.1% less per hour in 2024 (provisional), down from
+    13.7% in 2019.
+  Dataset: sdg_05_20
+  Published in: Gender pay gap statistics
+    (https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Gender_p
+  ay_gap_statistics)
+  ────────────────────────────────────────
+  #: 8
+  Question: How many families have a single parent?
+  Eurostat's answer: 12.9%* of households with children in 2025.
+  Dataset: lfst_hhnhtych
+  Published in: Household composition statistics
+    (https://ec.europa.eu/eurostat/statistics-explained/SEPDF/cache/29071.pdf)
+  ────────────────────────────────────────
+  #: 9
+  Question: Does parents' education affect child poverty risk?
+  Eurostat's answer: They are strongly linked. In 2025, 62.5% of children with
+    low-educated parents were at risk of poverty or social exclusion, against
+    10.8% with highly educated parents.
+  Dataset: ilc_peps60n
+  Published in: Children at risk of poverty
+    (https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Children
+  _at_risk_of_poverty_or_social_exclusion)
+  ────────────────────────────────────────
+  #: 10
+  Question: How many women experience violence from a partner?
+  Eurostat's answer: 17.7%* have experienced physical violence or threats, or
+    sexual violence. This rises to 31.8%* when psychological violence is
+    included.
+  Dataset: gbv_ipv_type
+  Published in: Survey key results
+    (https://ec.europa.eu/eurostat/documents/7870049/20464303/KS-01-24-013-EN-N.
+  pdf)
+
+  - Newer figures: for 6 and 9, I used 2025 data from the datasets, so the
+    numbers in the articles will be older.
+  - Broken links: Eurostat's "Statistics Explained" pages (1, 2, 5, 7 and 9)
+    were showing a "temporary unavailability" message when I tried them. If one
+    doesn't open, try again later.
+
+  If this is for research: Eurostat mostly describes what is happening, not why.
+  That leaves room for questions such as:
+  - Do countries with more childcare for under-3s have higher employment among
+    mothers?
+  - Is the fall in marriage linked to the fall in births, or do the two move
+    separately?
+  - Do countries with a smaller gender pay gap have higher fertility?
+
+  I'd pick the first one. It can be studied by combining ilc_caindformal and
+  lfst_hheredch, although country comparisons would show a link rather than
+  prove a cause.
+
+❯ in which countries does the first baby come before leaving home?
+  is this a unique question?
+  is this already been ansered ?
+
+● I'll compare women's average age at leaving home with their average age at
+  first birth in each country, and search for earlier work on the question.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Web Search("Eurostat age leaving parental home compared with age at first
+            birth women countries first child before leaving parental home")
+  ⎿  Did 1 search in 6s
+
+● Web Search("study first birth while living in parental home Europe Bulgaria
+            Romania Poland Slovakia sequence of leaving home, union, childbirth
+            transition to adulthood demographic research")
+  ⎿  Did 1 search in 8s
+
+● Web Search("map Europe mean age leaving parental home vs mean age first child
+            "before" moving out countries Croatia Slovakia Bulgaria mothers")
+  ⎿  Did 1 search in 5s
+
+● The closest matches are a Eurostat article and two studies, so I'll read those
+  before saying whether this has been answered.
+  Ran 1 shell command (ctrl+o to expand)
+
+● Web Search(""Starting a Family at Your Parents' House" multigenerational
+            households below replacement fertility urban Bulgaria")
+  ⎿  Did 1 search in 5s
+
+● Web Search("share of women having first child before leaving parental home
+            cross-national Europe Generations and Gender Survey "parental home"
+            first birth co-residence with parents")
+  ⎿  Did 1 search in 6s
+
+● That last search found something very close to your question, a chart called
+  "The Years Between Home and Motherhood". I'll check it and Eurostat's own
+  article.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● On average, Slovakia and Croatia. The question isn't unique: almost the same
+  comparison was published last month.
+
+  Which countries?
+
+  I compared women's average age at leaving home with their average age at first
+  birth, using 2024 Eurostat data.
+
+  ┌───────────────────────┬─────────────┬────────────┬──────────────────┐
+  │        Country        │ Leaves home │ First baby │    Baby comes    │
+  ├───────────────────────┼─────────────┼────────────┼──────────────────┤
+  │ Slovakia              │ 29.5        │ 27.4       │ 2.1 years before │
+  ├───────────────────────┼─────────────┼────────────┼──────────────────┤
+  │ Croatia               │ 29.8        │ 29.5       │ 0.3 years before │
+  ├───────────────────────┼─────────────┼────────────┼──────────────────┤
+  │ Serbia                │ 28.3        │ 28.5       │ 0.2 years after  │
+  ├───────────────────────┼─────────────┼────────────┼──────────────────┤
+  │ North Macedonia       │ 27.5        │ 27.8       │ 0.3 years after  │
+  ├───────────────────────┼─────────────┼────────────┼──────────────────┤
+  │ Bulgaria              │ 26.4        │ 26.9       │ 0.5 years after  │
+  ├───────────────────────┼─────────────┼────────────┼──────────────────┤
+  │ EU average            │ 25.3        │ 29.9       │ 4.6 years after  │
+  ├───────────────────────┼─────────────┼────────────┼──────────────────┤
+  │ Finland (largest gap) │ 20.8        │ 30.0       │ 9.2 years after  │
+  └───────────────────────┴─────────────┴────────────┴──────────────────┘
+
+  The baby came first in Bulgaria every year from 2004 to 2023, by 1.3 years in
+  2023. The sudden change in 2024 could be a data quirk, so be careful with it.
+
+  These are averages for two different groups. Leaving home covers all young
+  women, while first birth covers only mothers. They don't prove that most
+  Slovak or Croatian mothers had their baby while living with their parents.
+
+  Has it been answered?
+
+  - With country averages, yes. The Years Between Home and Motherhood (https://w
+    ww.voronoiapp.com/demographics/The-Years-Between-Home-and-Motherhood-9413)
+    (13 November 2026) also finds the order reversed in Croatia and Slovakia.
+  - For individual women, only partly, from what I found. A study of 22 couples
+    in Sofia (https://serval.unil.ch/notice/serval:BIB_6B2714110EFE) found that
+    starting a family in the parents' home was seen as normal. I found no recent
+    figure comparing countries on the share of women who do this, but my search
+    wasn't a full literature review.
+
+  How to make it more original
+
+  I'd ask: "When did the first baby stop coming before leaving home, and why did
+  this change in some countries but not others?"
+
+  The same data shows a clear split:
+  - Order switched: the baby last came first in Lithuania in 2007, Romania in
+    2013, Latvia in 2014, Poland in 2015 and Malta in 2018.
+  - Order never switched: the baby came first in Slovakia and Croatia in every
+    year with data, since 2003 and 2002.
+
+  I didn't find this trend published anywhere. You could test whether housing
+  costs, women's employment or later births explain it.
+
+  Datasets: yth_demo_030 (https://ec.europa.eu/eurostat/databrowser/view/yth_dem
+  o_030/default/table?lang=en) (leaving home; choose "Females") and demo_find (h
+  ttps://ec.europa.eu/eurostat/databrowser/view/demo_find/default/table?lang=en)
+  (choose "Mean age of women at birth of first child").
+
+  Is this for a thesis, an article or a chart? If you tell me, I can prepare the
+  full country-by-year table and a chart to match.
+
+❯ these two databases showing only averages ...
+  what does DOI mean and license CC BY 4.0 ...
+  what other types of licenses are there on eurostate .. tell me in short and
+  easy
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Web Search("Eurostat copyright notice free re-use of data CC BY 4.0 exceptions
+            non-commercial third countries microdata")
+  ⎿  Did 1 search in 6s
+
+● Yes, for this question both datasets only give country averages. To see
+  whether each woman had her baby before leaving home, you'd need microdata,
+  which is anonymised answers from individual people. Eurostat only gives it to
+  approved research organisations, such as universities, that apply for it.
+
+  What is a DOI?
+
+  DOI stands for Digital Object Identifier. It's a permanent ID for a dataset or
+  article, and it should keep working even if the web page moves.
+
+  For example, the fertility dataset is https://doi.org/10.2908/DEMO_FIND.
+  Eurostat asks you to cite the DOI and the date you accessed the data:
+
+  ▎ Source: Eurostat, https://doi.org/10.2908/DEMO_FIND, accessed 26 December
+  ▎ 2026
+
+  What is CC BY 4.0?
+
+  It's a Creative Commons licence, version 4.0. "BY" means you must say who it
+  is by.
+  - You can copy, share, change and even sell work that uses it, for free.
+  - You must name the source, link to the licence and say if you changed
+    anything.
+
+  What other terms does Eurostat have?
+
+  There isn't really a list of different licences. There is one general rule,
+  plus exceptions:
+
+  ┌───────────────────────────────────┬─────────────────────────────────────┐
+  │             Material              │           What you can do           │
+  ├───────────────────────────────────┼─────────────────────────────────────┤
+  │ Most data and publications        │ Use for anything, including         │
+  │                                   │ selling, if you name the source     │
+  ├───────────────────────────────────┼─────────────────────────────────────┤
+  │ Data from other organisations, or │                                     │
+  │  for countries such as the USA,   │ Non-commercial use only             │
+  │ Japan or China                    │                                     │
+  ├───────────────────────────────────┼─────────────────────────────────────┤
+  │ Some Swiss, Liechtenstein and     │ Non-commercial use only             │
+  │ Austrian trade data               │                                     │
+  ├───────────────────────────────────┼─────────────────────────────────────┤
+  │ Photos or images owned by others  │ Ask the owner first                 │
+  ├───────────────────────────────────┼─────────────────────────────────────┤
+  │                                   │ Don't reuse separately; they can    │
+  │ Logos and trademarks              │ stay in a Eurostat publication you  │
+  │                                   │ share unchanged                     │
+  ├───────────────────────────────────┼─────────────────────────────────────┤
+  │ Microdata                         │ Approved research only              │
+  └───────────────────────────────────┴─────────────────────────────────────┘
+
+  For your project: you can use both datasets, even in something you sell. Name
+  Eurostat as the source and say that you calculated the gap yourself. If you
+  plan to sell it, first remove any countries outside the EU, EFTA (such as
+  Norway and Switzerland) and the official EU candidates (such as Serbia and
+  Türkiye).
+
+  The full rules are in Eurostat's copyright notice
+  (https://ec.europa.eu/eurostat/help/copyright-notice).
+
+❯ what is EFTA .. tell me in one line
+
+● EFTA (European Free Trade Association) is a free-trade group of four European
+  countries that are not in the EU: Iceland, Liechtenstein, Norway and
+  Switzerland.
+
+❯ what about if i ask question like this
+  how many years are there between the average age when women leave their
+  parents home and the average age when they have their first baby and is this
+  gap increasing or descreasing ..
+
+  and would i need another database for this ?
+
+● You already have the data for this, so I'll work out the trend.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● It's a good question, and you don't need another database. The same two are
+  enough:
+
+  - yth_demo_030 (https://ec.europa.eu/eurostat/databrowser/view/yth_demo_030/de
+    fault/table?lang=en): age when women leave home (choose "Females")
+  - demo_find (https://ec.europa.eu/eurostat/databrowser/view/demo_find/default/
+    table?lang=en): age at first baby (choose "Mean age of women at birth of
+    first child")
+
+  Gap = age at first baby − age leaving home
+
+  The answer: the gap is increasing
+
+  ┌────────────┬─────────────┬────────────┬───────────┐
+  │ EU average │ Leaves home │ First baby │    Gap    │
+  ├────────────┼─────────────┼────────────┼───────────┤
+  │ 2014       │ 25.4        │ 28.9       │ 3.5 years │
+  ├────────────┼─────────────┼────────────┼───────────┤
+  │ 2019       │ 25.2        │ 29.4       │ 4.2 years │
+  ├────────────┼─────────────┼────────────┼───────────┤
+  │ 2024       │ 25.3        │ 29.9       │ 4.6 years │
+  └────────────┴─────────────┴────────────┴───────────┘
+
+  The EU gap grew by about 1.1 years in 10 years. Women leave home at almost the
+  same age as before, but have their first baby later.
+
+  Between 2014 and 2024, the figure rose in 24 of the 27 EU countries:
+  - Biggest increases: Lithuania (1.8 to 5.8 years), Estonia (3.4 to 7.0) and
+    Poland (−0.3 to 3.0). A minus means the baby came first.
+  - Small decreases: Spain (2.4 to 2.1) and Belgium (4.3 to 4.1).
+  - No change: Sweden (8.6).
+  - Still baby first: Slovakia (−2.3 to −2.1) and Croatia (−0.9 to −0.3), though
+    both are moving towards zero.
+
+  Is it unique?
+
+  Partly. The 2024 gap was in the chart published in November (https://www.voron
+  oiapp.com/demographics/The-Years-Between-Home-and-Motherhood-9413), but I
+  didn't find the change over time published anywhere. Make the trend your main
+  point.
+
+  Better wording
+
+  ▎ "How has the gap between the average age at which women leave their parents'
+  ▎ home and the average age at which they have their first baby changed in EU
+  ▎ countries between 2014 and 2024?"
+
+  What to mention in your work
+
+  - These are averages for two different groups, not the same women followed
+    over time.
+  - Some EU figures are estimates or provisional, and Eurostat marks breaks in
+    the data in some years, including 2021 for leaving home. Small changes may
+    not mean much.
+
+  You would only need more data to explain why the gap is growing, such as
+  figures on housing costs, education or women's employment.
+
+  Would you like the full country-by-year table as an Excel file, with a chart?
+
+❯ https://ec.europa.eu/eurostat/databrowser/view/tps00017/default/table?lang=en
+
+  so i wouldn't need this one ? or should i add this to cross validate the data
+  ?
+
+● I'll compare its numbers with demo_find to check whether it's really a
+  separate source.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● No, you don't need it, and it can't cross-validate your data. It's a shorter
+  copy of demo_find, not a separate source. I compared all 476 "age at first
+  baby" values in it with demo_find, and every one was identical.
+
+  ┌──────────┬─────────────────────────────────┬───────────────────────────┐
+  │          │            tps00017             │         demo_find         │
+  ├──────────┼─────────────────────────────────┼───────────────────────────┤
+  │ Years    │ 2013–2024                       │ 1960–2024                 │
+  ├──────────┼─────────────────────────────────┼───────────────────────────┤
+  │ Contents │ 2 indicators about mothers' age │ Many fertility indicators │
+  ├──────────┼─────────────────────────────────┼───────────────────────────┤
+  │ Best for │ Quick and simple use            │ Longer history            │
+  └──────────┴─────────────────────────────────┴───────────────────────────┘
+
+  Use one, not both. For 2014–2024, tps00017 is enough and easier to use. Choose
+  demo_find if you want to go further back.
+
+  If you use tps00017, select "Mean age of women at birth of first child". The
+  other option, "Mean age of women at childbirth", covers all babies, not just
+  the first.
+
+  You still need yth_demo_030 (https://ec.europa.eu/eurostat/databrowser/view/yt
+  h_demo_030/default/table?lang=en) for the age when women leave home.
+
+  How to really cross-validate
+
+  Compare a few countries with a source outside Eurostat:
+  - National statistics offices, such as INSEE (France), Destatis (Germany) or
+    Istat (Italy). They usually supply the birth data to Eurostat, so this
+    checks for errors but isn't fully independent.
+  - Human Fertility Database (https://www.humanfertility.org), which calculates
+    age at first birth with its own method. It doesn't cover every EU country.
+
+  Small differences are normal because the methods differ. What matters is
+  whether the trend goes the same way.
+
+  For most projects this check is optional, and naming Eurostat as your source
+  is enough. For a thesis or journal article, checking 3 to 5 countries would
+  make your work stronger.
+
+❯ i can see demo find has Derived datasets:
+  tps00017, tps00199
+
+  so tps00017 would be enough
+
+● Yes, tps00017 is enough for the first-baby half of your question. "Derived
+  datasets" means what you spotted: tps00017 and tps00199 are smaller tables
+  made from demo_find. You don't need tps00199, which is the total fertility
+  rate (average number of children per woman).
+
+  Your final list is just two datasets:
+
+  Dataset: tps00017
+    (https://ec.europa.eu/eurostat/databrowser/view/tps00017/default/table?lang=
+  en)
+  What to select: "Mean age of women at birth of first child"
+  ────────────────────────────────────────
+  Dataset: yth_demo_030
+    (https://ec.europa.eu/eurostat/databrowser/view/yth_demo_030/default/table?l
+  ang=en)
+  What to select: "Females"
+
+  Use 2014–2024 for both. tps00017 starts in 2013 and ends in 2024, so you can't
+  calculate the gap for 2025 yet, even though yth_demo_030 already has 2025
+  figures.
+
+  The EU average has no first-baby figure for 2021, so leave that year blank in
+  your chart instead of guessing it.
+
+❯ i'll see those part in the cleaning process .. leave them right now .. i need
+  to focus on the research question ..
+
+● Here's the version I'd go with:
+
+  ▎ How did the gap between the average age at which women leave their parents'
+  ▎ home and the average age at which they have their first baby change across
+  ▎ EU countries between 2014 and 2024?
+
+  It works because it's clear and measurable, your two datasets can answer it,
+  and I didn't find this trend already published.
+
+  Three sub-questions to structure your work:
+  1. How big is the gap in each country in 2024?
+  2. In which countries did it grow, shrink or stay the same?
+  3. Is the change because women leave home earlier, have their first baby
+     later, or both?
+
+  The third one makes your work more than a simple description, and it needs no
+  extra data. For example, women in Lithuania now leave home earlier and have
+  their first baby later. In Italy, they do both later, but the first baby has
+  moved more.
+
+  Avoid "why" in the main question. Words like "why", "cause" or "effect" would
+  need more data, such as housing costs or education. You can suggest possible
+  reasons in your discussion instead.
+
+  Possible title: From Leaving Home to First Baby: A Changing Gap in Europe,
+  2014–2024
+
+  Are you happy with this question, or would you rather focus on a few countries
+  instead of the whole EU?
+
+❯ keep your responses maximum to 1 or 2 lines and in easy
+
+● Okay, short and easy from now on. Are you happy with the research question, or
+  do you want to change it?
+
+❯ In some countries people live with their parents until almost 30
+
+● Yes, and some even past 30: in Croatia the 2024 average is 31.3 for everyone
+  and 29.8 for women, while in Finland women leave at 20.8. That contrast would
+  make a strong opening line for your project.
+
+❯ then when do women there have their first baby?
+
+● In Croatia at 29.5, just before the average age of leaving home (29.8). In
+  Finland it's 30.0, about 9 years after leaving home.
+
+❯ leaving home (29.8) and getting a baby at 29.5 ?
+  so baby before marriage?
+
+● Not necessarily, because leaving home isn't the same as marrying: some couples
+  marry and live with parents. In Croatia, women's 2024 averages are marriage
+  29.3, baby 29.5 and leaving home 29.8, but these are averages, not the same
+  women.
+
+❯ but in some countries babies do come first before the marriage right
+
+● Yes: in Sweden, women's 2024 averages are first baby at 30.2 and first
+  marriage at 35.2. In France, Sweden, Bulgaria, Portugal, Slovenia and Estonia,
+  more than half of babies are born outside marriage.
+
+❯ i've noticed a pattern .. now people do not encourage commitment (marriage)
+  or even they do they do not get baby right after the marriage ..
+  so can we ask
+  "in europe.. how much time is there between leaving home and the first
+  baby..and is that time changing?"
+
+● Yes, that's a great question: simple, clear, and your two datasets can answer
+  it (about 4.6 years in the EU in 2024, up from 3.5 in 2014).
+  Just say "average age" somewhere in your text, and keep the marriage idea for
+  your discussion, since these two datasets don't cover marriage.
+
+❯ so we have age of leaving the house .. and age of first baby..
+● Yes, exactly: age at first baby − age leaving home = the gap, and you compare
+  it from 2014 to 2024.
+
+❯ so which age is changing the gap more ?
+  should i add this as a 2nd supporting question/
+
+● Yes, add it: "Which age is changing the gap more: leaving home or having the
+  first baby?"
+  In the EU it's the first baby (up 1 year, while leaving home barely moved),
+  but in Lithuania, Romania and Malta leaving home earlier played the bigger
+  part.
+
+❯ ok that's the 2nd question .. i need at least 2 more
+
+  so if women leave home late... is the baby late too?do the two ages go
+  together
+
+  Ran 2 shell commands · 1 failed (ctrl+o to expand)
+
+● Good 3rd question, and the answer is a surprise: in 2024 the two ages hardly
+  go together (correlation 0.13, where 0 = no link and 1 = perfect link).
+  Slovakia leaves home late but has babies early (29.5 and 27.4), while Finland
+  is the opposite (20.8 and 30.0).
+
+  For the 4th, I suggest: "In which countries does the first baby come before
+  leaving home, and has that changed since 2014?"
+
+❯ no it looks similar .. i want to involve the question around where babies are
+  borned without marriege because it can affect the gap where mothers are not
+  married
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Good idea: "Do countries with more births outside marriage have a bigger gap
+  between leaving home and the first baby?" Say "linked", not "affect"; in 2024
+  the link looks weak (0.17, 22 countries): Sweden has 57% and a big gap (8.6
+  years), but Bulgaria has 62% and a tiny one (0.5).
+  Use demo_find instead of tps00017, because it has both the first-baby age and
+  "Proportion of live births outside marriage".
+
+❯ i have downloaded these and renamed them
+
+  estat_yth_demo_030_en.csv         ->  leaving_home_yth_demo_030.csv
+  estat_tps00017_en.csv             ->  first_baby_tps00017.csv
+  estat_demo_find_filtered_en.csv   ->  unmarried_mothers_demo_find.csv
+
+  my questions are
+
+  My first and main question would be, in Europe, how many years pass between
+  the age women leave their parents' home and the age they have their first
+  baby? On average, okay? And from, I have gone through the databases, and I
+  think we can do it from 2013 to 2024. And did this time get longer or
+  shorter? So this is my main question. And then we can ask some supporting
+  questions as well, like which age changed more, from 2013 to 2014, the age
+  women leave home, or the age they have their first baby. And another question
+  could be, in which countries are more than half of the babies born to
+  mothers who are not married? And is the time between leaving home and the
+  first baby longer there? And question 4 could be, in countries where women
+  leave home later, do they also have their first baby later?
+
+  So tell me that I can answer these questions using only these 3 databases.
+
+● I'll check the three files against your questions.
+
+  Ran 4 shell commands (ctrl+o to expand)
+
+● Yes, these 3 files can answer all 4 questions. I checked them, and all 27 EU
+  countries have leaving-home and first-baby data for 2013–2024.
+
+  Two small notes: write "2013 to 2024" in question 2 (you wrote 2014), and in
+  question 3 say that Belgium, Denmark, Ireland, Cyprus and Malta have no 2024
+  data on births outside marriage.
+
+❯ now improve the working of my questions
+
+● 1. Main: In Europe, how many years pass, on average, between the age women
+     leave their parents' home and the age they have their first baby, and did
+     this gap get longer or shorter from 2013 to 2024?
+  2. Which age changed more from 2013 to 2024: the age women leave home or the
+     age they have their first baby?
+  3. In which countries are more than half of babies born to unmarried mothers,
+     and is the gap longer there?
+  4. In countries where women leave home later, do they also have their first
+     baby later?
+
+❯ is this ok to rename the database should i add the sourse there too?
+
+● Yes, renaming is fine, and your names already include the Eurostat code, so
+  you don't need to add the source there.
+  Put the source in a small README file instead: Eurostat, dataset code,
+  link/DOI and download date (26 December 2026). Don't change anything inside
+  the raw files.
