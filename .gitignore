@@ -12,3 +12,12 @@ __pycache__/
 # System files
 .DS_Store
 Thumbs.db
+
+# KNIME: its own settings and the example workflows
+.metadata/
+Example Workflows/
+
+# KNIME: lock files (they appear while a workflow is open) and two old copies
+.knimeLock
+KNIME_project/
+first_baby/
