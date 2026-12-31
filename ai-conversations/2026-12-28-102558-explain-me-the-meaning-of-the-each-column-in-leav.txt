@@ -1,0 +1,755 @@
+
+❯ explain me the meaning of the each column in leaving_home_yth_demo_030.csv.
+
+● I'll read only the header line (the column names), not the data rows.
+
+  Read 1 file, ran 1 shell command (ctrl+o to expand)
+
+● Each row is one measurement: the estimated average age of leaving the parents'
+  home, for one country, one year and one sex group. I read only the column
+  names, not your data rows.
+
+  ┌─────────────┬───────────────────────────────────────────────┬───────────────
+  ─┐
+  │ Column      │ Meaning                                       │ Need it?
+  │
+  ├─────────────┼───────────────────────────────────────────────┼───────────────
+  ─┤
+  │ DATAFLOW    │ Name and version of the Eurostat table        │ No
+  │
+  ├─────────────┼───────────────────────────────────────────────┼───────────────
+  ─┤
+  │ LAST UPDATE │ When Eurostat last updated the table          │ For the source
+  │
+  ├─────────────┼───────────────────────────────────────────────┼───────────────
+  ─┤
+  │ freq        │ How often it is measured: A = annual          │ No
+  │
+  ├─────────────┼───────────────────────────────────────────────┼───────────────
+  ─┤
+  │ unit        │ How the value is expressed: an average        │ No
+  │
+  ├─────────────┼───────────────────────────────────────────────┼───────────────
+  ─┤
+  │ sex         │ F = women, M = men, T = both together         │ Yes, keep F
+  │
+  ├─────────────┼───────────────────────────────────────────────┼───────────────
+  ─┤
+  │ geo         │ Country or area code: IT = Italy, EL = Greece │ Yes
+  │
+  ├─────────────┼───────────────────────────────────────────────┼───────────────
+  ─┤
+  │ TIME_PERIOD │ The year                                      │ Yes
+  │
+  ├─────────────┼───────────────────────────────────────────────┼───────────────
+  ─┤
+  │ OBS_VALUE   │ The number itself: the age, in years          │ Yes
+  │
+  ├─────────────┼───────────────────────────────────────────────┼───────────────
+  ─┤
+  │ OBS_FLAG    │ Warning on the value: b = break in the series │ Yes
+  │
+  ├─────────────┼───────────────────────────────────────────────┼───────────────
+  ─┤
+  │ CONF_STATUS │ Confidentiality: is the value restricted?     │ No
+  │
+  └─────────────┴───────────────────────────────────────────────┴───────────────
+  ─┘
+
+  Exam: "Break in the series" (b) means the way of measuring changed that year.
+  So a jump in the number may come from the new method, not from real life. An
+  empty flag means "no warning", not "missing data".
+
+  Check question: if a country's value jumps in 2021 and the flag is b, can you
+  say that women really started leaving home later? Why, or why not?
+
+❯ i guess no .. because we can then untrust the way of measuring .. and in the
+  dataset i have seen that 2021 all countries has b .. so should i break the
+  dataset in 2 and see if the change of measuring way is not changing the
+  values alot ? like values are not jumping much
+
+● Right, you can't say that. But the new values are not wrong or untrustworthy:
+  you just can't tell how much of the jump is real life and how much is the new
+  method.
+
+  Your idea is good, with one change: don't cut the file in two. Keep one table
+  and add a column called period, with "before 2021" or "from 2021". Then you
+  can compare the two parts and lose nothing.
+
+  To test if the jump is "a lot", compare it with normal years, for each
+  country:
+
+  normal change = the usual change from one year to the next, before 2021
+  break change  = value in 2021 − value in 2020
+
+  break change similar to normal change → no clear sign of a method effect
+  break change much bigger              → be careful with that country
+
+  Exam: even a small jump doesn't prove that the method changed nothing. A real
+  change and a method change can hide each other, and 2020 and 2021 were also
+  Covid years. So say "I see no clear jump", not "the method had no effect". On
+  the chart, mark 2021 with a line or a gap.
+
+  This test belongs in Exercise 4, and it matters for your Q1, because 2013 to
+  2024 crosses the break.
+
+  Next step, your choice: what would you do with a country that has a big jump:
+  remove it, keep it with a mark, or compare only the years before 2021?
+
+[Image #1]
+
+❯ i have done these steps ..
+  now i want to check if the new method changed the values alot or not ..
+  i want to get three new columns that let me compare the change
+  from 2019-20 and 20-21 then 21->22 ...
+  how to do so in knime
+
+  Read 1 file (ctrl+o to expand)
+
+∷ Interrupted · What should Claude do instead?
+
+❯ continue
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Now each year is a separate row, and it is easier to subtract columns. So
+  first turn the years into columns, then subtract.
+
+  Column Renamer ──> Pivot ──> Math Formula ──> Math Formula ──> Math Formula
+                  (years become   2020 − 2019     2021 − 2020     2022 − 2021
+                     columns)
+
+  Step 1: Pivot node (called "Pivoting" in older versions). Connect it to the
+  Column Renamer, then set:
+
+  Groups tab               → your country column
+  Pivots tab               → your year column
+  Manual Aggregation tab   → your age column, aggregation: First
+  Column naming (Advanced) → Pivot name
+
+  Run it and open the first output. You should see one row per country, and
+  columns called 2013 to 2024.
+
+  Step 2: three Math Formula nodes, one after the other. In each one, choose
+  "Append Column":
+
+  new column      formula
+  change_19_20    round($2020$ - $2019$, 1)
+  change_20_21    round($2021$ - $2020$, 1)
+  change_21_22    round($2022$ - $2021$, 1)
+
+  Double-click the year columns in the list to insert them, so the names are
+  right. If a country has no value for one of the years, its change stays empty,
+  and that is correct.
+
+  Then compare the sizes and ignore the minus sign: is change_20_21 much bigger
+  than the other two?
+
+
+  AI level: suggesting cleaning steps is "Allowed, then verify", so test one
+  country by hand.
+
+  Do step 1 first. How many rows do you get after the Pivot?
+
+
+❯ i have the three columns and i have put them in the statistics node... they
+  are showing the story of each column separtely ...how to compare the change
+  of 2021 to 20 ans 22 ?
+
+● The Statistics node looks at one column at a time, so it can't compare the
+  three for the same country. You need to compare them inside each row. Its mean
+  can also mislead you here, because pluses and minuses cancel out.
+
+  Step 1: add one more Math Formula node after the last one, with "Append
+  Column":
+
+  new column:  extra_2021
+
+  formula:
+  round(abs($change_20_21$) - max_in_args(abs($change_19_20$),
+  abs($change_21_22$)), 1)
+
+  abs removes the minus sign, so you compare only the size. max_in_args takes
+  the bigger of the two other changes.
+
+  An example with invented numbers:
+
+  changes:     −0.2 (19→20)    +1.1 (20→21)    +0.3 (21→22)
+  extra_2021 = 1.1 − 0.3 = 0.8
+
+  above 0   → 2021 was the biggest change for this country
+  0 or less → 2021 was not the biggest
+  empty     → a year is missing, so leave this country out
+
+  Step 2: add a Row Filter with extra_2021 > 0 and count the rows. Compare that
+  with the number of countries where extra_2021 is not empty.
+
+  Exam: if 2021 were a normal year, it would be the biggest in about 1 country
+  out of 3, just by chance. So the question is whether your count is clearly
+  above one third.
+
+  What do you get: how many countries are above 0, and out of how many?
+
+❯ but values of change columns are already abs
+
+● Then you don't need abs again. Leaving it in changes nothing, but this is
+  simpler:
+
+  round($change_20_21$ - max_in_args($change_19_20$, $change_21_22$), 1)
+
+  You read it the same way: above 0 means 2021 was the biggest change. Just
+  remember that your columns now show how much the age changed, not whether it
+  went up or down.
+
+  How many countries are above 0, and out of how many?
+
+❯ but how to compare the 3 columns story on one chart?
+
+● Use a box plot: three boxes side by side on the same axis, one for each
+  column. (AI level: proposing chart types is "Encouraged"; the choice is
+  yours.)
+
+  last Math Formula ──> Box Plot
+                        columns: change_19_20, change_20_21, change_21_22
+
+  How to read it:
+
+  line inside the box   → the median: the typical country
+  the box               → the middle half of the countries
+  the whiskers (lines)  → the other countries that are not extreme
+  single dots           → countries with an unusually big change
+
+  If the 2021 box and its median line sit clearly higher than the other two,
+  2021 was unusual for many countries. If only a few dots are high, it was
+  unusual for just those countries.
+
+  Exam: a box plot shows the whole group, but not which country is which. To
+  follow each country, use a Parallel Coordinates Plot: one line per country
+  across the three columns. A peak in the middle means that 2021 was its biggest
+  change. With many countries, the lines get crowded.
+
+  I'd start with the box plot, because your question here is about all the
+  countries together. When you have it, tell me in your own words: is the 2021
+  box higher, or are there just a few high dots?
+
+[Image #2]
+
+❯ how to align them .. make them one section with the heading CLEANING?
+
+● I think you mean the nodes in your workflow. This screenshot shows the Home
+  page, so click the KNIME_project tab first. (If you meant the folders here,
+  leave them as they are: they look like your repository folders.)
+
+  1. Align the nodes
+  Drag a box around the nodes on the empty canvas to select them all. Then
+  right-click one of them and look for an "Align" option. If your version
+  doesn't have it, drag the nodes into one straight row by hand.
+
+  2. Make the section
+  Right-click an empty place on the canvas and choose New workflow annotation.
+  An annotation is a coloured box with text, like the green one you already
+  have. Then:
+
+  1. drag its corners until it goes around all the cleaning nodes
+  2. double-click inside it and type: CLEANING
+  3. select the word and choose a Heading style in the small toolbar
+  4. pick a border colour in the same toolbar
+
+  If you want your green box to be this section, just make it bigger and add the
+  heading there.
+
+  One suggestion: put the Pivot, Math Formula and Box Plot nodes in a second box
+  called CHECK 2021. They test the data but don't clean it, so your workflow
+  will be easier to explain in the oral.
+
+  Is it the nodes you meant? If something looks different on your screen, send
+  me a screenshot of the workflow tab.
+
+❯ Isn't there a way to make the background draw a box around the selected nodes
+  and then change the background color of it? The new workflow annotation,
+  it's working, but I cannot move it around.
+
+● Web Search("KNIME Analytics Platform 5 user guide workflow annotation move
+            resize select border color modern UI")
+  ⎿  Did 1 search in 4s
+
+● Web Search("KNIME modern UI cannot move workflow annotation drag select
+            annotation around selected nodes forum")
+  ⎿  Did 1 search in 5s
+
+● web-fetch(Read KNIME annotation threads)
+  ⎿  Done (2 tool uses · 10.3k tokens · 15s)
+  (ctrl+o to expand)
+
+› Message from web-fetch
+  Two KNIME forum threads read (both via a "KNIME Forum Archive" mirror, text
+  extracted by a summarising model, so treat wording as approximate). Most of
+  the question is NOT answered by these pages.
+
+  Thread 1: "Workflow annotations became annoying"
+  https://forum.knime.com/t/workflow-annotations-became-annoying/91730
+  - Category: KNIME Analytics Platform. Post by kowisoft, March 31, 2026. Reply
+  by Iris (KNIME), April 20, 2026. No KNIME version number stated.
+  - Says: annotations are no longer transparent, so they can't mark inner/outer
+  loops when nesting loops. Annotations "cannot be filled with color anymore"
+  (page doesn't say whether border colour is still changeable). Size-change
+  handles are only usable when not near a node (poster's experience, no
+  workaround given).
+  - Iris asked for before/after images of the transparency effect; no reply with
+  images on the page.
+
+  Thread 2: "Unable to edit Annotation"
+  https://forum.knime.com/t/unable-to-edit-annotation/79719
+  - Category: Feedback & Ideas, tagged bug. Post by mwiegand, May 24, 2024;
+  replies by takbb and mwiegand, both May 24, 2024. No version named; poster
+  says "maybe this occurred with the recent version".
+  - takbb (who says "might be wrong") recalls that in the CLASSIC UI annotations
+  were editable only by double-clicking inside the top-left corner. Suggested
+  workaround: single-click the annotation to make it active, then double-click
+  on the edge next to the first letter, avoiding the node. mwiegand confirmed
+  they should have been clearer; said moving the annotation to the top layer did
+  not make editing work.
+  - Page does not say whether this applies to the modern UI.
+
+  Answers:
+  - Select/move (where to click or drag, modifier keys, border vs inside): not
+  answered. Only the classic-UI double-click tip above, which concerns editing,
+  not moving. No modifier keys mentioned.
+  - Edit mode: not described as a mode; only the classic-UI double-click method.
+  - Auto-create annotation around selected nodes: not mentioned in either
+  thread.
+  - Background vs border colour: only the statement that background fill was
+  removed (thread 1). No replacement method given.
+  - Modern UI 5.x behaviour: not confirmed by either thread; no version numbers
+  given.
+
+  Next places to check: current KNIME documentation for annotations, or newer
+  forum threads for the 5.x modern UI.
+
+● I didn't find any way in KNIME to draw a box automatically around selected
+  nodes. The background can't be coloured in newer versions either, according to
+  a KNIME forum user
+  (https://forum.knime.com/t/workflow-annotations-became-annoying/91730) (March
+  2026). You can still try changing the border colour.
+
+  Moving the box: I couldn't find official steps, so this is what I would try.
+  You are probably still in text mode, where dragging selects text instead of
+  moving the box.
+
+  1. click on an empty part of the canvas, outside the box
+  2. click the box ONCE, on an empty spot near its edge (not on a node)
+  3. hold the mouse button and drag
+
+  A double-click opens the text again, so use only one click.
+
+  If it still doesn't move, you don't need to move it. Delete the box and make a
+  new one: right-click just above and to the left of your first node, choose
+  New workflow annotation, then drag its bottom-right corner until all the nodes
+  are inside. The same forum user says the corners are hard to grab when a node
+  is close, so leave some empty space around the nodes.
+
+  Extra: you can also select the nodes, right-click and choose Create metanode,
+  then name it CLEANING. This folds them into one single node, so the steps are
+  hidden until you open it. For your project I prefer the box, because the
+  teacher sees every step at once.
+
+  Did the single click and drag work?
+
+[Image #3]
+
+❯ does this look professional ? or is there a better way to do this  ?
+
+● Yes, it already looks professional: three titled sections, different colours,
+  and it reads from left to right. I'd fix three small things, most important
+  first.
+
+  1. Put a short comment under each node. You have three nodes called "Math
+  Formula", three "Rule-based Row Filter" and two "Pivot", so a reader can't
+  tell them apart. Your earlier screenshot had comments under the first two
+  nodes, but I don't see them here. For example:
+
+  CSV Reader      raw file from Eurostat
+  Row Filter      women, 2013-2024, no EU averages
+  Math Formula    change 2019 to 2020
+
+  2. Move the CHART box to the right of the 2021 CHECK box. Now its long line
+  runs across the whole check section. Also number all the titles in the same
+  way:
+
+  ┌──────────────────────────────────┐
+  │ 1 CLEANING: file 1, leaving home │
+  └──────────────────────────────────┘
+  ┌──────────────────────────────────┐  ┌─────────┐
+  │ 2 CHECK: the 2021 break          │  │ 3 CHART │
+  └──────────────────────────────────┘  └─────────┘
+
+  3. Run everything before you save. Click "Execute all" in the toolbar. Green
+  means done, yellow means ready but not run, and red means not ready yet. Most
+  red ones here are probably just waiting for the Pivot. If one stays red after
+  the run, open it and check its settings.
+
+  Exam: the teacher may ask, "What does this node do, and why do you need it?"
+  If you can write the comment in a few words, you already have the answer.
+
+  Extra: if your three Rule-based Row Filters only find which year had the
+  biggest change, one Rule Engine node could do the same job. What does each of
+  the three filters keep?
+
+❯ I have drawn all the graphs on KNIME, and I have tried to compare the columns
+  to figure out should I exclude the values of 2021 or not, and it feels like
+  after seeing the line graph, it feels like that 2021 readings are not too
+  unreliable to not count into the data set. So should I include it in my data
+  set, or like doing it in two parts from 2013 till 2021 and 2020, and then
+  from 21 till 2024.
+● Keep 2021, and describe the change in two parts. That is my advice; the
+  decision is yours.
+
+  Removing 2021 would not solve the problem. The new method didn't stop after
+  that year: 2022, 2023 and 2024 use it too. So the break is between 2020 and
+  2021, and 2021 belongs to the second part:
+
+  2013 ─────────── 2020  ┊  2021 ─────── 2024
+        old method       ┊      new method
+
+  You don't need two datasets. Keep one file and one chart, with a dashed line
+  between 2020 and 2021. When you say "it grew" or "it shrank", look at each
+  part separately. You can still give the total change from 2013 to 2024, with a
+  note that part of it may come from the new method.
+
+  One caution: "it feels like" is not enough for your report. On a line chart, a
+  jump can look small just because the axis is long. So support it with a
+  number: in how many countries was 2021 the biggest change?
+
+  Exam: "Why didn't you remove 2021?" Try to answer in your own words, using the
+  point about 2022 to 2024.
+
+  What count did you get, and out of how many countries? With that, you can
+  write the decision in your cleaning report.
+
+❯ what is the way to see the all possible values of a column in knime?
+
+● Use the GroupBy node: in the Groups tab, choose your column, then run it. The
+  output has one row for each different value.
+
+  To see how many times each value appears, use the Value Counter node instead:
+  choose the column and run it.
+
+❯ what is OBS_VALUE in eurostate databases ?
+
+● OBS_VALUE means "observation value": the measured number itself. The other
+  columns say what that number is about (which country, year, sex and unit).
+
+  So its meaning changes with the table: in your leaving-home file it is an age
+  in years, but in the file on births outside marriage it is a percentage.
+  Always check the unit column (and the indicator column, if there is one)
+  before you read it.
+
+❯ explain me the columns of the tps00017 file
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Each row is the mean age of women when they give birth, for one country, one
+  year and one indicator. I didn't open the file: this comes from my project
+  notes and the usual Eurostat format, so check that your column names match.
+
+  ┌─────────────┬──────────────────────────────────────────────┬────────────────
+  ┐
+  │ Column      │ Meaning                                      │ Need it?
+  │
+  ├─────────────┼──────────────────────────────────────────────┼────────────────
+  ┤
+  │ DATAFLOW    │ Name and version of the Eurostat table       │ No
+  │
+  ├─────────────┼──────────────────────────────────────────────┼────────────────
+  ┤
+  │ LAST UPDATE │ When Eurostat last updated the table         │ For the source
+  │
+  ├─────────────┼──────────────────────────────────────────────┼────────────────
+  ┤
+  │ freq        │ How often it is measured: A = annual         │ No
+  │
+  ├─────────────┼──────────────────────────────────────────────┼────────────────
+  ┤
+  │ indic_de    │ Which indicator the row is about (see below) │ Yes, to filter
+  │
+  ├─────────────┼──────────────────────────────────────────────┼────────────────
+  ┤
+  │ geo         │ Country or area code                         │ Yes
+  │
+  ├─────────────┼──────────────────────────────────────────────┼────────────────
+  ┤
+  │ TIME_PERIOD │ The year                                     │ Yes
+  │
+  ├─────────────┼──────────────────────────────────────────────┼────────────────
+  ┤
+  │ OBS_VALUE   │ The number itself: a mean age, in years      │ Yes
+  │
+  ├─────────────┼──────────────────────────────────────────────┼────────────────
+  ┤
+  │ OBS_FLAG    │ Warning on the value: b, e, p or ep          │ Yes
+  │
+  ├─────────────┼──────────────────────────────────────────────┼────────────────
+  ┤
+  │ CONF_STATUS │ Confidentiality: is the value restricted?    │ No
+  │
+  └─────────────┴──────────────────────────────────────────────┴────────────────
+  ┘
+
+  The new and most important column is indic_de, because the file mixes two
+  indicators:
+
+  AGEMOTH    mean age at birth, all children
+  AGEMOTH1   mean age at birth of the FIRST child   ← keep this one
+
+  The flags mean: b = break in the series, e = estimated, p = provisional (it
+  may still change), ep = estimated and provisional.
+
+  There is no sex column, because the data is only about mothers.
+
+  Exam: why must you filter indic_de before you remove that column?
+
+❯ because otherwise all children and first child get mixed
+
+● Exactly. You would have two rows for the same country and year, and no way to
+  tell which one is the first child.
+
+  So build file 2 in the same order as file 1:
+
+  CSV Reader ──> Row Filter ──> Column Filter ──> Column Renamer ──> CSV Writer
+
+  Start with the first two nodes. In the Row Filter, keep indic_de = AGEMOTH1
+  and the years 2013 to 2024, and remove the area averages (such as the EU and
+  the euro area), as you did in file 1.
+
+  Then use GroupBy on geo to check that only countries are left. How many do you
+  get?
+
+❯ | 1 | Kept only the years 2013 to 2024 | 2,331 → 1,218 | should we add here
+  the reason why we are keeping on 2013-24?
+
+● Yes, add it. The teacher wants to see why you made each choice, not only what
+  you did. The best way is a "Why" column, so every step has a reason:
+
+  | Step | What I did | Rows | Why |
+  |---|---|---|---|
+  | 1 | Kept only the years 2013 to 2024 | 2,331 → 1,218 | The first-child file
+  (tps00017) covers only these years, and I need both ages for the same year |
+
+  Change the words so they sound like you. Can you say in one line why you did
+  step 2?
+
+❯ Tool: KNIME.
+  Original file: unchanged in 1-raw-data.
+  Clean file: 2-transformations/leaving_home_clean.csv
+
+  how to bring them in separate lines in md file
+
+● Put a - and a space before each line to make a list:
+
+  - Tool: KNIME
+  - Original file: unchanged in `1-raw-data`
+  - Clean file: `2-transformations/leaving_home_clean.csv`
+
+  If you don't want bullets, leave an empty line between the lines, or end each
+  line with two spaces.
+
+❯ Cleaning log: leaving_home_yth_demo_030.csv
+
+  | Step | What changed | Rows before → after |
+  |------|--------------|---------------------|
+  | 1 | Kept only the years 2013 to 2024 | 2,331 → 1,218 |
+  | 2 | Kept only women (sex = F) | 1,218 → 406 |
+  | 3 | Removed EA21 and EU27_2020: averages, not countries | 406 → 382 |
+  | 4 | Kept 4 of 10 columns: country, year, age, flag | 382 → 382 |
+  | 5 | Renamed the 4 columns | 382 → 382 |
+
+  Tool: KNIME.
+  Original file: unchanged in 1-raw-data.
+  Clean file: 2-transformations/leaving_home_clean.csv
+
+  File 2: first_baby_tps00017.csv
+
+  Plan: keep only the first baby, remove the averages, keep 4 columns, rename
+  them.
+
+  | Step | What changed | Rows before → after |
+  |------|--------------|---------------------|
+  | 1 | Kept only the first baby (indic_de = AGEMOTH1) | 982 → 476 |
+  | 2 | Removed EA20, EA21 and EU27_2020: averages, not countries | 476 → 458 |
+  | 3 | Kept 4 of 9 columns: country, year, age, flag | 458 → 458 |
+  | 4 | Renamed the 4 columns | 458 → 458 |
+
+  No filter for years (already 2013 to 2024) or for sex (only mothers).
+  Check: Eurostat shows 982 cells for this table, and my file has 982 rows.
+  Tool: KNIME.
+  Original file: unchanged in 1-raw-data.
+  Clean file: 2-transformations/first_baby_clean.csv
+
+  File 3: unmarried_mothers_demo_find.csv
+
+  Plan: keep 2013 to 2024, remove the codes that are not countries, keep 4
+  columns, rename them.
+
+  | Step | What changed | Rows before → after |
+  |------|--------------|---------------------|
+  | 1 | Kept only the years 2013 to 2024 | 2,374 → 447 |
+  | 2 | Removed DE_TOT, EA20, EFTA, EU27_2007, EU27_2020 and EU28: not
+  countries | 447 → 425 |
+  | 3 | Kept 4 of 9 columns: country, year, percentage, flag | 425 → 425 |
+  | 4 | Renamed the 4 columns | 425 → 425 |
+
+  DE_TOT is Germany a second time, with the same numbers as DE.
+  Tool: KNIME.
+  Original file: unchanged in 1-raw-data.
+  Clean file: 2-transformations/unmarried_mothers_clean.csv
+  turn this into easy to read format and fix mistakes
+
+● Written for: your teacher, who reads the cleaning log in your repository.
+
+  # Cleaning log
+
+  I cleaned all three files with KNIME. The original files are unchanged in
+  `1-raw-data/`, and the clean files are in `2-transformations/`.
+
+  | File | Original file | Clean file | Rows before → after |
+  |---|---|---|---|
+  | 1 | `leaving_home_yth_demo_030.csv` | `leaving_home_clean.csv` | 2,331 → 382
+  |
+  | 2 | `first_baby_tps00017.csv` | `first_baby_clean.csv` | 982 → 458 |
+  | 3 | `unmarried_mothers_demo_find.csv` | `unmarried_mothers_clean.csv` |
+  2,374 → 425 |
+
+  ## File 1: age when leaving home
+
+  | Step | What I did | Why | Rows |
+  |---|---|---|---|
+  | 1 | Kept the years 2013 to 2024 | File 2 covers only these years | 2,331 →
+  1,218 |
+  | 2 | Kept only women (`sex` = F) | My questions are about women | 1,218 → 406
+  |
+  | 3 | Removed `EA21` and `EU27_2020` | They are averages, not countries | 406
+  → 382 |
+  | 4 | Kept 4 of 10 columns: country, year, age, flag | I do not need the
+  others | 382 (no change) |
+  | 5 | Renamed the 4 columns | Clearer names | 382 (no change) |
+
+  ## File 2: age at first baby
+
+  **Plan:** keep only the first baby, remove the averages, keep 4 columns and
+  rename them.
+
+  | Step | What I did | Why | Rows |
+  |---|---|---|---|
+  | 1 | Kept only the first baby (`indic_de` = AGEMOTH1) | The file also has the
+  age for all births | 982 → 476 |
+  | 2 | Removed `EA20`, `EA21` and `EU27_2020` | They are averages, not
+  countries | 476 → 458 |
+  | 3 | Kept 4 of 9 columns: country, year, age, flag | I do not need the others
+  | 458 (no change) |
+  | 4 | Renamed the 4 columns | Clearer names | 458 (no change) |
+
+  - **No filter needed:** the file already covers 2013 to 2024, and it is only
+  about mothers.
+  - **Check:** Eurostat shows 982 cells for this table, and my original file has
+  982 rows.
+
+  ## File 3: births to unmarried mothers
+
+  **Plan:** keep 2013 to 2024, remove the codes that are not single countries,
+  remove the second Germany, keep 4 columns and rename them.
+
+  | Step | What I did | Why | Rows |
+  |---|---|---|---|
+  | 1 | Kept the years 2013 to 2024 | Same years as files 1 and 2 | 2,374 → 447
+  |
+  | 2 | Removed `EA20`, `EFTA`, `EU27_2007`, `EU27_2020`, `EU28` and `DE_TOT` |
+  The first five are groups of countries. `DE_TOT` is Germany a second time,
+  with the same numbers as `DE` | 447 → 425 |
+  | 3 | Kept 4 of 9 columns: country, year, percentage, flag | I do not need the
+  others | 425 (no change) |
+  | 4 | Renamed the 4 columns | Clearer names | 425 (no change) |
+
+  What I changed:
+  - One real mistake: DE_TOT was listed under "not countries", but it is Germany
+    repeated. I corrected this in the step and in the plan.
+  - Layout: file 1 now has the same kind of title as the others, and the
+    repeated lines are in one table at the top.
+  - New "Why" column: I wrote these reasons, so check that each one is true for
+    you.
+
+  Still missing: file 1 has no plan. Exercise 4 asks for a plan written before
+  cleaning, so add yours if you had one. If you didn't, say so honestly.
+
+  The row counts follow correctly from step to step, but I didn't check them
+  against your files.
+
+  Exam: in file 2 you removed 3 codes, and 3 codes × 12 years would be 36 rows.
+  Why did only 18 rows disappear?
+
+❯ <ide_opened_file>The user opened the file /home/samra/Pictures/FOR
+  ITALY/Study Abroad/Visa/MB/Preparation/Data Management And Visualization/Data
+  Visualizaiton/dataviz-project-2026-27/2-transformations/README.md in the
+  IDE. This may or may not be related to the current task.</ide_opened_file>
+
+❯ give me the text for my md file for these sections
+  What the columns mean
+
+  How to repeat the cleaning
+  i did everything in knime and every knime file is in transformation folder
+  ... do no read my files .. only give me the text
+
+● Written for: your teacher, or anyone who wants to repeat your cleaning. I
+  didn't open your files, so check the column names and fill in the TO FILL IN
+  parts.
+
+  ## What the columns mean
+
+  In the three clean files, each row is one country in one year.
+
+  | Column | Meaning | In which file |
+  |---|---|---|
+  | `country` | Eurostat country code, for example `IT` = Italy. Greece is `EL`
+  and the United Kingdom is `UK` | All three |
+  | `year` | The year, from 2013 to 2024 | All three |
+  | `age` | File 1: estimated average age of women when they leave their
+  parents' home, in years | `leaving_home_clean.csv` |
+  | `age` | File 2: average age of women when they have their first baby, in
+  years | `first_baby_clean.csv` |
+  | `percentage` | Births to mothers who are not married, out of 100 live births
+  | `unmarried_mothers_clean.csv` |
+  | `flag` | A warning from Eurostat about the value | All three |
+
+  What the flags mean:
+
+  - `b`: break in the series, the way of measuring changed
+  - `e`: estimated value
+  - `p`: provisional value, it may still change
+  - `ep`: estimated and provisional
+  - empty: no warning. It does not mean that the value is missing
+
+  If Eurostat has no value for a country in a year, that row is not in the file.
+
+  ## How to repeat the cleaning
+
+  You need KNIME Analytics Platform, which is free. I used version TO FILL IN.
+
+  1. Download this repository.
+  2. In KNIME, import the workflow from `2-transformations/`:
+     - File 1: `TO FILL IN`
+     - File 2: `TO FILL IN`
+     - File 3: `TO FILL IN`
+  3. Open the CSV Reader node and choose the original file in `1-raw-data/`.
+  4. Open the CSV Writer node and choose where to save the clean file.
+  5. Click "Execute all". Every node should turn green.
+  6. Check the number of rows in the clean file: 382 for file 1, 458 for file 2
+  and 425 for file 3.
+
+  Two things to check:
+  - Column names: I guessed country, year, age, percentage and flag. Use the
+    exact names you chose in the Column Renamer.
+  - Workflow files: a .knwf file is the easiest for the teacher to import. If
+    you have workflow folders instead, right-click the workflow in KNIME and
+    choose Export.
+
+  Exam: the teacher may follow these steps, so try them once yourself. Do you
+  get 382, 458 and 425 rows?

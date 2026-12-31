@@ -1,4 +1,4 @@
-# Cleaning log
+# Exercise 4: cleaning report
 
 I cleaned all three files with KNIME. The original files are unchanged in `1-raw-data/`, and the clean files are in `2-transformations/`.
 
@@ -47,3 +47,15 @@ I cleaned all three files with KNIME. The original files are unchanged in `1-raw
 | 4 | Renamed the 4 columns | Clearer names | 425 (no change) |
 
 **AI use:** Claude prepared the KNIME workflow for this file. I asked AI because it was a repetitive task: I had already built the same steps for files 1 and 2. I checked the rules and ran it.
+
+
+
+## Limits of my data
+
+**What is missing.** Some countries do not have all 12 years: 5 of 34 countries in file 1, 11 of 43 in file 2 and 20 of 44 in file 3. For example, the United Kingdom has no leaving-home age after 2019. I did not fill any gap, because my estimates would hide the change I want to see.
+
+**Change of method.** The leaving-home age comes from a survey, and this survey has [new rules since 2021](https://ec.europa.eu/eurostat/cache/metadata/en/employ_esms.htm). Eurostat marks it with the flag b. I checked it in KNIME: 16 of 30 countries had their biggest change in 2021, 3 in 2020 and 2 in 2022. So 2021 is unusual. Covid started in 2020, so I cannot say for sure what caused it. I will mark 2021 in my charts, and look at 2013 to 2020 and 2021 to 2024 separately.
+
+**Inaccuracies.** The leaving-home age is an estimate, not an exact age. In file 2, 19 values are estimated (flag e) and 9 are provisional (flag p), so they can still change.
+
+**Possible bias.** The two ages are not about the same women: women without children are not in the first-baby age. File 3 counts all babies, not only first babies, and "not married" does not mean that the mother is alone. One average for a whole country also hides the differences inside it.
