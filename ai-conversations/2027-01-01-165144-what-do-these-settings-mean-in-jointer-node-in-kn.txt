@@ -1,0 +1,272 @@
+
+[Image #1]
+
+❯ what do these settings mean in jointer node in knime?
+
+● Custom suffix: if both tables have a column with the same name (like year),
+  KNIME adds this text to the one from the right (second) table, so you get year
+  and year (Right).
+
+  Split join result into multiple tables: unticked, everything comes out in one
+  table. Ticked, you get three: matched rows, left rows without a match, and
+  right rows without a match.
+
+  RowIDs: how KNIME names each row in the result. This changes only the row
+  labels, not your data.
+
+  Concatenate   Row1 + Row5 → Row1_Row5  (shows where the row came from)
+  Create new    Row0, Row1, Row2...      (fresh, clean names)
+  Retain        keeps the old RowID      (only if both matching rows
+                                          have the same RowID)
+
+  Separator: the character between the two names in "Concatenate", here _.
+
+  The defaults are fine. If this is for your DV project, tick "Split" and also
+  include the unmatched rows at the top of the window, because Exercise 6 asks
+  for the rows without a match.
+
+  Which columns are you joining on: country and year?
+
+[Image #2]
+
+❯ and this ?
+
+● It keeps the key columns (the ones you join on) once instead of twice, because
+  they hold the same values in both tables.
+
+  Ticked      country | year | age_left | age_right
+  Unticked    country | year | age_left | country (Right) | year (Right) |
+  age_right
+
+  Keep it ticked. For rows without a match, the merged column still shows the
+  country and year, whichever table they came from. If the two key columns have
+  different names, KNIME names the merged one left=right, and you can rename it
+  later.
+
+  Quick check: if you untick it, what would you see in country (Right) for a
+  left row without a match?
+
+❯ now i need to subract age_first_baby - age_leaving_home and save into a new
+  column gap_years... give me the node and the settings
+
+● Use the Math Formula node, connected after the Joiner.
+
+  Expression:      $age_first_baby$ - $age_leaving_home$
+  Append Column:   gap_years
+  Convert to Int:  leave it unticked (it would remove the decimals)
+
+  Double-click the column names in the list instead of typing them, so the
+  spelling is right. If a column is not in the list, it is probably text: change
+  it first with String to Number. If one of the two ages is missing, gap_years
+  will be missing too.
+
+  AI level: "write analysis code" is Allowed, then verify. So pick two or three
+  rows, do the subtraction by hand, and compare. Note this check for your AI
+  log.
+
+  Exam: the teacher could ask: what does a negative gap_years mean for a
+  country? How would you answer?
+
+❯ $age_first_baby$ - $age_leaving_home$ ... how to round?
+
+● Put it inside round( , 1). The 1 means one decimal:
+
+  round($age_first_baby$ - $age_leaving_home$, 1)
+
+  One decimal is right here because Eurostat gives both ages with one decimal.
+  You lose nothing: it only cleans up computer noise, like 3.6999999 instead of
+  3.7.
+
+  Write this rounding in your cleaning log, then run the node. Do your two or
+  three hand-checked rows match?
+
+[Image #3]
+[Image #4]
+[Image #5]
+[Image #6]
+
+❯ explain to me these settings
+
+● Your settings are right. Only the first tab matters here; leave the other
+  three as they are.
+
+  Math Expression   your formula
+    Column List     number columns only (I = whole number, D = decimal)
+    ROWINDEX        the row's number;  ROWCOUNT = how many rows
+    Function        ready-made functions, like round
+    Append Column   adds a new column, here gap_years
+    Replace Column  overwrites an old column (don't use it here)
+    Convert to Int  makes whole numbers, so you lose the decimals
+
+  Flow Variables    fills a setting from a variable; empty = not used
+  Job Manager       how KNIME runs the node; keep default
+  Memory Policy     in memory = faster; on disc = for very big tables
+
+  The line you pasted is KNIME's summary of gap_years, in this order:
+
+  missing 0 | unique values 117 | min -2.8 | max 12.1
+  25% 1.0 | median 2.6 | 75% 5.3 | mean 3.15
+  mean abs. deviation 2.63 | std deviation 3.18 | sum 1143
+  then the 10 most common values (count; %)
+
+  "Missing 0" means every row in this table has both ages. It does not show the
+  rows that the join left out, so count those separately for Exercise 6.
+
+  Next step: sort by gap_years, find the rows with -2.8 and 12.1, and do both
+  subtractions by hand. Do they match, and which countries are they?
+
+❯ Exercise 6: merge log
+
+  For Q1 I need the age when leaving home and the age at first baby in same
+  row, so I joined my two clean files in KNIME. First file is
+  leaving_home_clean.csv and it have 382 rows. Second file is
+  first_baby_clean.csv and it have 458 rows. Both are in the folder
+  2-transformations. Both files have country, year, age and flag. I did not
+  changed these files, I saved the result in a new file.
+
+  My key is country and year together. I can't use only country because every
+  country have many years. I used the Joiner node, it join two rows only when
+  the country and the year are same. My workflow is in
+  2-transformations/knime/join_and_gap.
+
+  After the merge 363 rows matched and they have both ages. 19 rows was only in
+  the first file, so they don't have age at first baby. 95 rows was only in
+  the second file, so they don't have age when leaving home. I read this
+  numbers in KNIME, in the Joiner and the Value Counters. I also checked that I
+  did not lost or double any row: 363 + 19 = 382 and 363 + 95 = 458.
+
+  Countries with rows only in first file are Bosnia and Herzegovina (4 years),
+  Montenegro (8), Türkiye (6) and United Kingdom (1). Countries with rows only
+  in second file are Albania (11), Armenia (5), Azerbaijan (7), Belarus (6),
+  Switzerland (12), Georgia (10), Iceland (12), Liechtenstein (3), Moldova
+  (10), Norway (8), Serbia (1), Ukraine (6) and Kosovo (4).
+
+  I did not need to do any correction.
+
+  The new file is ages_and_gap.csv, also in 2-transformations, and it have 363
+  rows. It have the two ages and their flags. I also added one new column
+  gap_years, it is age at first baby minus age when leaving home, with one
+  decimal. I use this file for my analysis.
+
+  AI use: Claude helped me to understand the KNIME nodes and wrote this text in
+  simple English. I checked it.
+  give me a md file with well written formate
+
+  Did not run 1 call (ctrl+o to expand)
+  ⎿  $ cd /tmp/claude-1000/s/383996102669/scratchpad && cat > exercise-6-merge-log.md <<'EOF'
+     # Exercise 6: merge log…
+  ⎿  Not run · permission denied
+     │ Reason: PreToolUse:Bash hook error: LOCKED by Samra: only the main project chat may open, list, search or change the files in /home/samra/Pictures/FOR ITALY/Study Abroad/Visa/MB/Preparation/Data Management A…
+
+● Written for: your teacher, who checks Exercise 6.
+
+  The files are locked for this chat, so I could not create the file. A message
+  that starts with "unlock my files" opens them here. Or copy this into a new
+  file, exercises/exercise-6-merge-log.md (the links only work from that
+  folder):
+
+  # Exercise 6: merge log
+
+  ## Why I merged
+
+  For Q1 I need the age when leaving home and the age at first baby in the same
+  row. So I joined my two clean files in KNIME.
+
+  ## The two files
+
+  Both files are in the folder `2-transformations`, and both have country, year,
+  age and flag. I did not change them: I saved the result in a new file.
+
+  | File | What it has | Rows |
+  |---|---|---:|
+  | [leaving_home_clean.csv](../2-transformations/leaving_home_clean.csv) | Age
+  when leaving home | 382 |
+  | [first_baby_clean.csv](../2-transformations/first_baby_clean.csv) | Age at
+  first baby | 458 |
+
+  ## The key
+
+  My key is **country and year together**. I cannot use only the country,
+  because every country has many years.
+
+  I used the **Joiner** node. It joins two rows only when both the country and
+  the year are the same. My workflow is in [2-transformations/knime/join_and_gap
+  ](../2-transformations/knime/join_and_gap).
+
+  ## The result
+
+  | Rows | Number | What it means |
+  |---|---:|---|
+  | Matched | 363 | They have both ages |
+  | Only in the first file | 19 | No age at first baby |
+  | Only in the second file | 95 | No age when leaving home |
+
+  I read these numbers in KNIME, in the Joiner and the Value Counter nodes.
+
+  I also checked that I did not lose or double any row:
+
+  - First file: 363 + 19 = 382
+  - Second file: 363 + 95 = 458
+
+  ## Rows without a match
+
+  These rows are not in the new file, because one of the two ages is missing.
+
+  **Only in the first file (19 rows)**
+
+  | Country | Years |
+  |---|---:|
+  | Montenegro | 8 |
+  | Türkiye | 6 |
+  | Bosnia and Herzegovina | 4 |
+  | United Kingdom | 1 |
+
+  **Only in the second file (95 rows)**
+
+  | Country | Years |
+  |---|---:|
+  | Iceland | 12 |
+  | Switzerland | 12 |
+  | Albania | 11 |
+  | Georgia | 10 |
+  | Moldova | 10 |
+  | Norway | 8 |
+  | Azerbaijan | 7 |
+  | Belarus | 6 |
+  | Ukraine | 6 |
+  | Armenia | 5 |
+  | Kosovo | 4 |
+  | Liechtenstein | 3 |
+  | Serbia | 1 |
+
+  ## Corrections
+
+  I did not need to make any corrections.
+
+  ## The new file
+
+  The new file is [ages_and_gap.csv](../2-transformations/ages_and_gap.csv),
+  with 363 rows. It has the country, the year, the two ages and their flags.
+
+  I added one new column, `gap_years`: the age at first baby minus the age when
+  leaving home, with one decimal. I made it with the **Math Formula** node:
+
+  ```
+  round($age_first_baby$ - $age_leaving_home$, 1)
+  ```
+
+  I use this file for my analysis.
+
+  ## AI use
+
+  Claude explained the KNIME nodes to me, suggested the Math Formula node and
+  its formula for `gap_years`, and wrote and formatted this text in simple
+  English. I checked it.
+
+  Your numbers add up: the country lists give 19 and 95. I added three things,
+  so check that they are true: the formula, the sentence saying unmatched rows
+  are not in the new file, and a fuller AI line, because I also gave you the
+  formula. Save this chat for your AI log too.
+
+  Exam: "You made no corrections. How do you know the 114 unmatched rows are not
+  just spelling differences, like Turkey and Türkiye?" What would you answer?
